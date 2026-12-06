@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 Use a local Codex session to operate Unreal Editor through MCP, read the engine workflows for your project version, or author toolsets and Agent Skills. This unofficial plugin combines Epic’s Claude Code skills with desktop access to Unreal’s built-in workflows. [Epic’s GitHub project](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin)
 
-Version **0.1.8** supports **UE 5.8 and 5.9** in the same plugin. Its three GitHub-derived skills incorporate Epic’s **3.1.2** update.
+Version **0.1.9** supports **UE 5.8 and 5.9** in the same plugin. Its three GitHub-derived skills incorporate Epic’s **3.1.2** update.
 
 ## Install from GitHub
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-unreal-engine-skills",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Operate Unreal Editor and read version-matched built-in UE 5.8 and 5.9 workflows from desktop Codex.",
   "author": {
     "name": "Unreal MCP desktop adaptation"
