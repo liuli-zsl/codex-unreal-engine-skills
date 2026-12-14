@@ -18,7 +18,8 @@ sys.dont_write_bytecode = True
 from configure_endpoint import codex_cli, effective_server, endpoint, save_url
 
 
-VERSION = "0.1.6"
+MANIFEST = Path(__file__).resolve().parents[3] / "plugin.json"
+VERSION = json.loads(MANIFEST.read_text(encoding="utf-8"))["version"]
 READ_TOOL = "read_settings"
 UPDATE_TOOL = "update_settings"
 RESET_TOOL = "reset_defaults"

@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 Use a local Codex session to operate Unreal Editor through MCP, read the engine workflows for your project version, or author toolsets and Agent Skills. This unofficial plugin combines Epic’s Claude Code skills with desktop access to Unreal’s built-in workflows. [Epic’s GitHub project](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin)
 
-Version **0.1.9** supports **UE 5.8 and 5.9** in the same plugin. Its three GitHub-derived skills incorporate Epic’s **3.1.2** update.
+Version **0.1.10** supports **UE 5.8 and 5.9** in the same plugin. Its three GitHub-derived skills incorporate Epic’s **3.1.2** update.
 
 ## Install from GitHub
 
@@ -19,7 +19,7 @@ Open the target project in Unreal Editor, enable **Unreal MCP** and the toolsets
 
 To follow an engine-specific maintenance branch, replace `main` with `5.8` or `5.9` in the first command. To pin a published version, use its tag, for example `--ref v0.1.6`. [GitHub Releases](https://github.com/liuli-zsl/codex-unreal-engine-skills/releases)
 
-Use the tool catalog from the connected editor. UE 5.8 exposes `describe_toolset`. UE 5.9 Preview exposes `describe_toolsets` and `describe_tools`. When several editors are open, use distinct ports and verify the target project. See the [MCP skill](plugins/codex-unreal-engine-skills/skills/unreal-mcp/SKILL.md) and [setup guide](plugins/codex-unreal-engine-skills/skills/unreal-mcp/references/setup.md).
+Use the tool catalog from the connected editor. UE 5.8 exposes `describe_toolset`. UE 5.9 exposes `describe_toolsets` and `describe_tools`. When several editors are open, use distinct ports and verify the target project. See the [MCP skill](plugins/codex-unreal-engine-skills/skills/unreal-mcp/SKILL.md) and [setup guide](plugins/codex-unreal-engine-skills/skills/unreal-mcp/references/setup.md).
 
 ## Skills by source and engine version
 
@@ -32,11 +32,14 @@ One installation of `main` covers both series. The three GitHub skills are deskt
 | UE · Dataflow, Chaos Cloth and PCG assets | Dataflow graph editing and cloth conversion. PCG graph generation, instant level operations, asset lineups, Biome Core setup and diagnosis, mesh instancing, mesh partition and shape grammar. | Same 10 topics. |
 | UE · additional editor and UI workflows | — | Actor placement, asset diff, source control, UMG basics, focus navigation, Editor Utility Widgets, runtime UI diagnosis, MVVM binding, Slate input, widget animation and widget documentation. |
 | UE · Sequencer, audio, rendering and deformation | — | Sequencer core, bindings, camera, Control Rig, animation tools, gameplay, Director Blueprint, import/export and keyframing. Animation Mixer, MetaSound fundamentals, pages, performance, presets, recipes, trigger topology and workflow selection. Movie Render Graph and Queue, Scene Capture diagnostics, ML Deformer and Texture Graph. |
+| UE · animation generation and customization | — | AnimGenOffline tracks in Sequencer, Kimodo pose generation and Mutable Customizable Object graphs. |
 | UE · engine and platform Markdown | — | Build diagnosis, headless runs, log triage, build trimming and its six guides (measure, code, content, shaders, delivery, validate). Wasm deployment, performance and texture sets. |
-| UE · PCG Markdown | — | PCG overview, debug, manual edits, performance, low-end devices, runtime setup and validation, including Landscape and MeshTerrain variants. The MeshTerrain setup entry is a placeholder in the inspected build. |
+| UE · PCG Markdown | — | PCG overview, debug, manual edits, performance, low-end devices, runtime setup and validation, including Landscape and MeshTerrain variants. |
 | UE 5.9 host integrations | — | Canvas extension authoring (`unrealcanvas-extension-author`) and canvas-scoped skills require the corresponding Canvas capabilities. Unreal Assistant uses the shared editor registry. [Host details](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/references/canvas-assistant.md) |
 
-**Complete lists** · [21 shared built-in workflows](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/references/shared.csv) · [57 additional built-in workflows for 5.9](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/references/ue5.9.csv). UE 5.9 has 78 distinct catalog entries. A PCG asset and its native parent count once, as do the 11 Markdown files also exposed by PCG C++ classes. Canvas library entries depend on the installation and are counted separately.
+**Complete lists** · [21 shared built-in workflows](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/references/shared.csv) · [60 additional built-in workflows for 5.9](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/references/ue5.9.csv). UE 5.9 has 81 distinct catalog entries. A PCG asset and its native parent count once, as do the 11 Markdown files also exposed by PCG C++ classes. Canvas library entries depend on the installation and are counted separately.
+
+The UE 5.9 catalog spans multiple builds. Pass `--engine` to count files in a specific installation and flag absent entries with `[source missing]`. We found 21/21 files on UE 5.8.4 (CL 58902052) and 78/81 on UE 5.9.0 (CL 61469031), where the three Wasm guides were absent. Widget animation resolves to `EditorToolset` first and falls back to `WidgetAnimationToolset` on older builds. Use `ListSkills` to check what the project exposes.
 
 In a local desktop chat, try “For UE 5.8.4, find the built-in Niagara renderer skill and read its instructions.” The plugin identifies the target editor or its `Engine/Build/Build.version` before selecting a workflow. A running editor supplies resolved instructions through `ListSkills` and `GetSkills`, including project-specific skills. With the editor closed, desktop Codex can read the packaged workflow and the matching installation's Python, Markdown or C++ text. Blueprint assets and project-generated instructions need a matching editor for their resolved text. With only a stated version, the packaged workflow is available. [Desktop lookup and examples](plugins/codex-unreal-engine-skills/skills/unreal-engine-workflows/SKILL.md#desktop-lookup)
 
@@ -60,11 +63,13 @@ An existing 0.1.1 installation retains its old identity and cached files. This s
 
 ## Verification
 
+Codex CLI 0.171.0 installed and enabled 0.1.10 in an isolated profile. Its app server discovered all four skills and read Blueprint Basics on UE 5.8.4 and the three new workflows, widget animation and MeshTerrain setup on UE 5.9.0. The table below records earlier checks with 0.1.8.
+
 | Scope | Result |
 | --- | --- |
 | Windows desktop payload | Codex CLI `0.171.0-alpha.13.2` installed and enabled 0.1.8 in an isolated profile. The installed files matched the source. |
 | UE 5.8.4 | All 21 catalog source paths checked. An isolated headless editor commandlet exposed four skills with its selected toolsets. Over MCP, `describe_toolset`, `ListSkills` and `GetSkills` returned the Blueprint Basics instructions. |
-| UE 5.9.0 | All 78 catalog source paths checked. The running editor returned 87 registry keys. Through `describe_tools` and `GetSkills` we read the Blueprint Basics, PCG graph-generation asset and log-triage instructions. ML Deformer and Animation Mixer were absent from this session's list. |
+| UE 5.9.0 (CL 60738873) | All 78 source paths in the 0.1.8 catalog checked. The running editor returned 87 registry keys. Through `describe_tools` and `GetSkills` we read the Blueprint Basics, PCG graph-generation asset and log-triage instructions. ML Deformer and Animation Mixer were absent from this session's list. |
 
 For detailed installation, settings and editor checks by version, see the [changelog](Docs/CHANGELOG.md).
 

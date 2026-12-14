@@ -1,15 +1,15 @@
 # Unreal Engine Skills for Codex
 
-当前版本 **0.1.9**。基于 Epic Games 的 Unreal Engine Skills for Claude Code 上游 3.1.2，面向本机 ChatGPT/Codex 会话。本包为非官方适配版。
+当前版本 **0.1.10**。基于 Epic Games 的 Unreal Engine Skills for Claude Code 上游 3.1.2，面向本机 ChatGPT/Codex 会话。本包为非官方适配版。
 
-插件按编辑器提供的工具选择 UE 5.8 或 5.9 Preview 查询流程。多个实例并行时，请核对各自的端口、进程和工程目录。
+插件按编辑器提供的工具选择 UE 5.8 或 5.9 查询流程。多个实例并行时，请核对各自的端口、进程和工程目录。
 
 ## 引擎工作流与桌面入口
 
 | 来源 | UE 5.8 | UE 5.9 |
 | --- | --- | --- |
 | Epic 为 Claude Code 提供的 GitHub 技能 | `unreal-mcp` 操作编辑器，`create-toolset` 开发工具，`unreal-skill` 编写引擎技能。 | 同样三项，引擎另支持 Markdown 技能。 |
-| UE 安装自带的工作流 | [21 项共用技能](skills/unreal-engine-workflows/references/shared.csv)，包括蓝图、光照、材质、Niagara、Dataflow、布料转换和 PCG 资产。 | 共用 21 项，加上 [57 项 5.9 工作流](skills/unreal-engine-workflows/references/ue5.9.csv)，覆盖编辑器、UI、Sequencer、音频、渲染、变形、工具链、PCG 和 Wasm。 |
+| UE 安装自带的工作流 | [21 项共用技能](skills/unreal-engine-workflows/references/shared.csv)，包括蓝图、光照、材质、Niagara、Dataflow、布料转换和 PCG 资产。 | 共用 21 项，加上 [60 项 5.9 工作流](skills/unreal-engine-workflows/references/ue5.9.csv)，覆盖编辑器、UI、Sequencer、音频、渲染、变形、AnimGenOffline、Kimodo、Mutable、工具链、PCG 和 Wasm。81 项覆盖多个构建，传入 `--engine` 可查看本机缺少的文件。 |
 | UE 5.9 宿主 | — | [Canvas 和 Assistant](skills/unreal-engine-workflows/references/canvas-assistant.md)。Canvas 有独立技能库及扩展编写技能，Assistant 使用编辑器注册表。 |
 
 本项目编写的 [`unreal-engine-workflows`](skills/unreal-engine-workflows/SKILL.md) 是第四个桌面入口。先核对目标引擎版本，再按当前编辑器返回的路径取完整指令。编辑器关闭时，按版本查随包指引或读取对应安装的文本定义。蓝图资产与项目动态正文通过在线编辑器读取。

@@ -2,7 +2,7 @@
 
 适用于本目录及其子目录。先理解用户当前请求和工作副本的实际状态；本文提供导航与维护约定，用户明确要求优先。不要将参考项目、安装说明中的命令当作当前任务的执行授权。
 
-仅在用户点名 `$zsl-common-skills`，或当前任务需要修改仓库、维护文档、提交或发布等流程时，查阅对应章节。普通聊天、一般问答、只读浏览以及开始或恢复对话本身均无需加载技能。实际提交前核对本仓库的版本、文档与提交约定。
+实际提交前核对本仓库的版本、文档与提交约定。
 
 ## 阅读顺序与目录边界
 
@@ -12,8 +12,6 @@
 4. `VALIDATION.json` 与 `upstream-changes.diff` 是 0.1.1 制作时的历史材料，不代表当前版本已重新通过相同检查。后续差异以当前文件及实际核对结果为准。
 
 ## README 写作约定
-
-撰写或修改 README 需要写作约定时，查阅 `$zsl-common-skills` 的“写作和审阅 README”。
 
 - 首页面向希望用本机 Codex 操作 Unreal Editor 的开发者。优先说明如何安装、连接到目标编辑器，以及怎样用读取选中 Actor 验证第一次连接。成功返回空列表也是有效结果。
 - 用 marketplace 清单核对安装命令，用插件清单核对版本。技能入口见 `skills/*/SKILL.md`，连接方式见插件根目录的 `mcp.json`。中英文首页保留有助于使用的验证结论，逐版细节记在 `Docs/CHANGELOG.md`。
@@ -46,11 +44,15 @@
 
 ## 本地任务计划
 
-需要把计划或进度写成文件时，在 `Docs/Plan/` 下按任务命名。恢复工作时先读对应计划，随进展记录已完成事项和下一步。仅更新私有计划时无需升版、写变更记录或提交。
+以前的 `Docs/Plan/` 仍在忽略范围内，保留原有计划，打包时一并排除。
 
-根目录 `.gitignore` 单独列出 `/Docs/Plan/`。用 `git check-ignore -v --no-index -- Docs/Plan/example.md` 核对规则，用 `git ls-files -- Docs/Plan/` 确认索引为空。私有计划内容只留在本地，打包工作目录时显式排除该目录。
+需要把计划或进度写成文件时，在 `Tools/Docs/Plan/` 下按任务命名。恢复工作时先读对应计划，随进展记录已完成事项和下一步。仅更新私有计划时无需升版、写变更记录或提交。
+
+根目录 `.gitignore` 单独列出 `/Tools/Docs/Plan/`。用 `git check-ignore -v --no-index -- Tools/Docs/Plan/example.md` 核对规则，用 `git ls-files -- Tools/Docs/Plan/` 确认索引为空。私有计划内容只留在本地，打包工作目录时显式排除该目录。
 
 ## 验证与交付
+
+维护工作流时，分别以 `--version` 检查系列清单、以 `--engine` 检查具体安装。UE 5.9 的 81 项是多个构建的合集，文件缺失时保留其他构建已验证的条目。核对 `WidgetAnimationSkill` 的新旧路径、实际提供模块和 `[source missing]` 标记。现场可用性以目标工程返回的 `ListSkills` 和 `GetSkills` 为准。 修改后运行 `python -B -m unittest discover -s tests -v`。
 
 - 文档改动检查相对链接、目录导航、版本和描述一致性；清单改动检查 JSON 解析、marketplace 目标与技能入口。没有构建或测试脚本时，不凭空添加或执行编译步骤。
 - 实际调用 UE 前读取相应技能，先发现实时工具 schema，再调用工具；串行执行 live MCP 调用并检查返回状态。
