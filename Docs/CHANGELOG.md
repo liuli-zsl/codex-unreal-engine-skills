@@ -2,6 +2,12 @@
 
 从 2026-10-27 文档建档起记录实际修改与验证。更早信息仅依据随包来源记录描述，不补造发布日期或未核实的历史。
 
+## 0.1.11 — 2026-12-14
+
+- 补充[编辑器 Python 指南](../plugins/codex-unreal-engine-skills/skills/unreal-mcp/references/python-agents.md)。说明 `read_me`、符号查询、`execute_python` 的代码块、末尾表达式、日志和脚本内的异步工具调用。UE 5.9.0 实例没有暴露 Epic 文档提到的 `grep_stubs`，按实际工具列表选择。
+- 更新 Python 工具集、Agent Skill 和测试示例。在 UE 5.8.4（CL 58902052）与 UE 5.9.0（CL 61469031）的临时空工程中验证注册和只读版本查询。记录 5.9.0 在无界面环境使用 `ToolCallTestCase` 时可能遇到的控制台变量错误。使用 `unittest.TestCase` 复测，两次 Commandlet 均以 0 退出。
+- 5 项单元测试通过。Codex CLI 从本地市场安装并启用 0.1.11，缓存中 22 个文件与源码一致。app-server 返回四个已启用技能，设置服务读回既有连接。未操作桌面设置界面。
+
 ## 0.1.10 — 2026-12-14
 
 - 按 UE 5.9.0（CL 61469031）更新工作流，新增 AnimGenOffline、Kimodo 与 Mutable，更新 MeshTerrain 指引和 Canvas 1.1.0 来源说明。控件动画优先使用 `EditorToolset`，兼容早期的 `WidgetAnimationToolset`。保留旧构建的 3 份 Wasm 指南。系列清单共 81 项，`--engine` 逐项标出缺失文件。读取器会拒绝与安装不一致的明确补丁版本。

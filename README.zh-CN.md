@@ -4,7 +4,9 @@
 
 在 ChatGPT 桌面版的 Codex 本机会话中，通过 MCP 操作 Unreal Editor、读取目标版本的引擎技能，或开发工具集和 Agent Skill。本插件将 Epic 的 Claude Code 技能与引擎自带工作流接入桌面，为非官方适配版。
 
-当前版本 **0.1.10**，同一插件支持 **UE 5.8 和 5.9**。逐版改动和验证记录见[变更记录](Docs/CHANGELOG.md)。
+当前版本 **0.1.11**，同一插件支持 **UE 5.8 和 5.9**。逐版改动和验证记录见[变更记录](Docs/CHANGELOG.md)。
+
+[用 AI 智能体运行编辑器 Python](plugins/codex-unreal-engine-skills/skills/unreal-mcp/references/python-agents.md)。先用只读示例核对引擎版本，再按版本选择工具集注册和测试方式。
 
 ## 从 GitHub 安装
 

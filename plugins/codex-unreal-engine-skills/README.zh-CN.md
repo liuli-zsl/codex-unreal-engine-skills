@@ -1,6 +1,8 @@
 # Unreal Engine Skills for Codex
 
-当前版本 **0.1.10**。基于 Epic Games 的 Unreal Engine Skills for Claude Code 上游 3.1.2，面向本机 ChatGPT/Codex 会话。本包为非官方适配版。
+当前版本 **0.1.11**。基于 Epic Games 的 Unreal Engine Skills for Claude Code 上游 3.1.2，面向本机 ChatGPT/Codex 会话。本包为非官方适配版。
+
+[用 AI 智能体运行编辑器 Python](skills/unreal-mcp/references/python-agents.md)。先用只读示例核对引擎版本，再按版本选择工具集注册和测试方式。
 
 插件按编辑器提供的工具选择 UE 5.8 或 5.9 查询流程。多个实例并行时，请核对各自的端口、进程和工程目录。
 
